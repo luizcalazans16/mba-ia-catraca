@@ -1,0 +1,12 @@
+{
+  "features": {
+    "F01": { "status": "implemented", "report": null },
+    "F02": { "status": "planned", "report": null },
+    "F03": { "status": "planned", "report": null },
+    "F04": { "status": "planned", "report": null },
+    "F05": { "status": "planned", "report": null },
+    "F06": { "status": "planned", "report": null },
+    "F07": { "status": "planned", "report": null },
+    "F08": { "status": "planned", "report": null }
+  }
+}
