@@ -59,3 +59,24 @@ export async function createEvent(app: App, cookie: string, overrides: Partial<E
   if (publish) await app.inject({ method: 'POST', url: `/org/events/${id}/publish`, headers: { cookie } });
   return id;
 }
+
+// Compra pela vitrine como o participante do cookie.
+export const buy = (app: App, cookie: string | undefined, eventId: string, cardNumber: string) =>
+  app.inject({ method: 'POST', url: `/events/${eventId}/buy`, headers: cookie ? { cookie } : {}, payload: { cardNumber } });
+
+// Espera `fn` devolver algo verdadeiro (polling curto), ou falha após `timeoutMs`.
+export async function waitFor<T>(fn: () => Promise<T>, timeoutMs = 5000, label = 'condição'): Promise<T> {
+  const end = Date.now() + timeoutMs;
+  for (;;) {
+    const v = await fn();
+    if (v) return v;
+    if (Date.now() > end) throw new Error(`timeout esperando ${label}`);
+    await sleep(20);
+  }
+}
+
+// Card do evento na vitrine (HTML do <article>).
+export const showcaseCard = async (app: App, eventId: string, cookie?: string) => {
+  const res = await app.inject({ url: '/', headers: cookie ? { cookie } : {} });
+  return new RegExp(`<article class="event" id="${eventId}">[\\s\\S]*?</article>`).exec(res.body)?.[0] ?? '';
+};
