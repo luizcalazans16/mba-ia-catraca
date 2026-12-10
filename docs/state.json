@@ -29,8 +29,8 @@
       "report": "docs/features/F07/reports/2026-12-10-eval.md"
     },
     "F08": {
-      "status": "planned",
-      "report": null
+      "status": "done",
+      "report": "docs/features/F08/reports/2026-12-10-eval.md"
     }
   }
 }
