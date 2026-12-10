@@ -9,23 +9,23 @@
       "report": "docs/features/F02/reports/2026-12-10-eval.md"
     },
     "F03": {
-      "status": "planned",
-      "report": null
+      "status": "done",
+      "report": "docs/features/F03/reports/2026-12-10-eval.md"
     },
     "F04": {
-      "status": "planned",
+      "status": "implemented",
       "report": null
     },
     "F05": {
-      "status": "planned",
+      "status": "implemented",
       "report": null
     },
     "F06": {
-      "status": "planned",
+      "status": "implemented",
       "report": null
     },
     "F07": {
-      "status": "planned",
+      "status": "implemented",
       "report": null
     },
     "F08": {
