@@ -42,3 +42,20 @@ export const ORG_B = 'org.b@catraca.dev';
 export const PART = 'participante@catraca.dev';
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// datetime-local (-03:00) ~30 dias à frente; `days` negativo dá uma data passada.
+export const futureDate = (days = 30) => new Date(Date.now() + days * 86400_000 - 3 * 3600_000).toISOString().slice(0, 16);
+
+export type EventForm = { name: string; venue: string; startsAt: string; capacity: string; price: string };
+export const eventForm = (overrides: Partial<EventForm> = {}): EventForm => ({
+  name: `Evento ${uniq()}`, venue: 'Teatro Central', startsAt: futureDate(), capacity: '100', price: '100,00', ...overrides,
+});
+
+// Cria um evento (rascunho) como o organizador do cookie e devolve o id; `publish` já publica.
+export async function createEvent(app: App, cookie: string, overrides: Partial<EventForm> = {}, publish = false): Promise<string> {
+  const res = await app.inject({ method: 'POST', url: '/org/events', headers: { cookie }, payload: eventForm(overrides) });
+  const id = /^\/org\/events\/(evt_[0-9a-f]+)$/.exec(String(res.headers.location ?? ''))?.[1];
+  if (res.statusCode !== 302 || !id) throw new Error(`createEvent failed: ${res.statusCode} ${res.body}`);
+  if (publish) await app.inject({ method: 'POST', url: `/org/events/${id}/publish`, headers: { cookie } });
+  return id;
+}
