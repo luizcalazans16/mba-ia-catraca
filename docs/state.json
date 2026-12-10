@@ -5,8 +5,8 @@
       "report": "docs/features/F01/reports/2026-12-10-eval.md"
     },
     "F02": {
-      "status": "planned",
-      "report": null
+      "status": "done",
+      "report": "docs/features/F02/reports/2026-12-10-eval.md"
     },
     "F03": {
       "status": "planned",
